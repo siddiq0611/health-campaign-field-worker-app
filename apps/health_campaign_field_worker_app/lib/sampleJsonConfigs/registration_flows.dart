@@ -6304,40 +6304,40 @@ final dynamic sampleFlows = {
               "required.message":
                   "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_familyname_mandatory_message"
             },
-            {
-              "type": "boolean",
-              "label":
-                  "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily",
-              "order": 3,
-              "value": "true",
-              "format": "checkbox",
-              "hidden": false,
-              "isMdms": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "required": true,
-              "fieldName": "isHeadOfFamily",
-              "mandatory": true,
-              "showLabel": false,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "schemaCode": null,
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message":
-                      "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false,
-              "required.message":
-                  "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message"
-            },
+            // {
+            //   "type": "boolean",
+            //   "label":
+            //       "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily",
+            //   "order": 3,
+            //   "value": "true",
+            //   "format": "checkbox",
+            //   "hidden": false,
+            //   "isMdms": false,
+            //   "tooltip": "",
+            //   "helpText": "",
+            //   "infoText": "",
+            //   "readOnly": false,
+            //   "required": true,
+            //   "fieldName": "isHeadOfFamily",
+            //   "mandatory": true,
+            //   "showLabel": false,
+            //   "deleteFlag": false,
+            //   "innerLabel": "",
+            //   "schemaCode": null,
+            //   "systemDate": false,
+            //   "validations": [
+            //     {
+            //       "type": "required",
+            //       "value": true,
+            //       "message":
+            //           "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message"
+            //     }
+            //   ],
+            //   "errorMessage": "",
+            //   "isMultiSelect": false,
+            //   "required.message":
+            //       "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message"
+            // },
             {
               "type": "string",
               "enums": [
@@ -6420,40 +6420,40 @@ final dynamic sampleFlows = {
               "required.message":
                   "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory_message"
             },
-            {
-              "type": "string",
-              "enums": [
-                {"code": "MALE", "name": "MALE"},
-                {"code": "FEMALE", "name": "FEMALE"}
-              ],
-              "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
-              "order": 6,
-              "value": "",
-              "format": "select",
-              "hidden": false,
-              "isMdms": true,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "required": true,
-              "fieldName": "gender",
-              "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "schemaCode": "common-masters.GenderType",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "GENDER_MANDATORY_MESSAGE"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false,
-              "required.message": "GENDER_MANDATORY_MESSAGE"
-            },
+            // {
+            //   "type": "string",
+            //   "enums": [
+            //     {"code": "MALE", "name": "MALE"},
+            //     {"code": "FEMALE", "name": "FEMALE"}
+            //   ],
+            //   "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+            //   "order": 6,
+            //   "value": "",
+            //   "format": "select",
+            //   "hidden": false,
+            //   "isMdms": true,
+            //   "tooltip": "",
+            //   "helpText": "",
+            //   "infoText": "",
+            //   "readOnly": false,
+            //   "required": true,
+            //   "fieldName": "gender",
+            //   "mandatory": true,
+            //   "deleteFlag": false,
+            //   "innerLabel": "",
+            //   "schemaCode": "common-masters.GenderType",
+            //   "systemDate": false,
+            //   "validations": [
+            //     {
+            //       "type": "required",
+            //       "value": true,
+            //       "message": "GENDER_MANDATORY_MESSAGE"
+            //     }
+            //   ],
+            //   "errorMessage": "",
+            //   "isMultiSelect": false,
+            //   "required.message": "GENDER_MANDATORY_MESSAGE"
+            // },
             {
               "type": "string",
               "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
@@ -8294,8 +8294,7 @@ final dynamic sampleFlows = {
                 },
                 {
                   "key": "ITN_E_TOKEN",
-                  "value":
-                      "{{fn:getEToken(contextData.0.headIndividual.IndividualModel)}}",
+                  "value": "{{latestEToken}}",
                   "isActive": true
                 }
               ],
@@ -8399,11 +8398,7 @@ final dynamic sampleFlows = {
                     "value":
                         "{{fn:calculateItnCount(contextData.0.household.HouseholdModel.memberCount)}}"
                   },
-                  {
-                    "key": "eToken",
-                    "value":
-                        "{{fn:getEToken(contextData.0.headIndividual.IndividualModel)}}"
-                  },
+                  {"key": "eToken", "value": "{{latestEToken}}"},
                   {
                     "key": "HouseholdProjectBeneficiaryClientReferenceId",
                     "value":
@@ -8640,7 +8635,15 @@ final dynamic sampleFlows = {
             {
               "label": "ITN_HEALTH_TALK_SUBMIT_LABEL",
               "format": "button",
-              "onAction": [],
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "household-acknowledgement",
+                    "type": "template"
+                  }
+                }
+              ],
               "properties": {
                 "size": "large",
                 "type": "primary",
@@ -8732,7 +8735,7 @@ final dynamic sampleFlows = {
             }
           ],
           "navigateTo": {
-            "name": "itnSuccess",
+            "name": "household-acknowledgement",
             "type": "template"
           },
           "properties": [
